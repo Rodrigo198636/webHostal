@@ -285,7 +285,10 @@ const translations = {
         room3_title: "Habitación 3",
         room3_description:
             "Un ambiente acogedor y confortable para disfrutar de una estadía agradable en Ushuaia.",
-        room3_alt: "Habitación 3",           
+        room3_alt: "Habitación 3",              
+        christmas_title: "¡Feliz Navidad y próspero Año Nuevo!",
+        christmas_message: "Que estas fiestas estén llenas de alegría, encuentros y momentos inolvidables.",
+     
                             
     },
 
@@ -358,7 +361,10 @@ const translations = {
         room3_title: "Room 3",
         room3_description:
             "A welcoming and comfortable space to enjoy a pleasant stay in Ushuaia.",
-        room3_alt: "Room 3",                                                              
+        room3_alt: "Room 3",     
+        christmas_title: "Merry Christmas and Happy New Year!",
+        christmas_message: "May this holiday season be filled with joy, wonderful gatherings and unforgettable moments.",
+
     }
 
 };
@@ -425,3 +431,30 @@ const idiomaGuardado =
     localStorage.getItem("idioma") || "es";
 
 cambiarIdioma(idiomaGuardado);
+
+
+/* =========================================
+   NIEVE NAVIDEÑA
+   ========================================= */
+
+const heroNavidad = document.querySelector(".hero");
+
+if (
+    heroNavidad &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+    for (let i = 0; i < 18; i++) {
+
+        const copo = document.createElement("span");
+
+        copo.classList.add("snowflake");
+        copo.textContent = "❄";
+
+        copo.style.left = Math.random() * 100 + "vw";
+        copo.style.fontSize = (10 + Math.random() * 12) + "px";
+        copo.style.animationDuration = (10 + Math.random() * 12) + "s";
+        copo.style.animationDelay = (Math.random() * 12) + "s";
+
+        document.body.appendChild(copo);
+    }
+}
